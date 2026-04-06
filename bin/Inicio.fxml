@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="InicioController">
+   <children>
+      <Label layoutX="118.0" layoutY="80.0" prefHeight="67.0" prefWidth="364.0" text="Rompecabezas Deslizantes">
+         <font>
+            <Font name="System Bold Italic" size="28.0" />
+         </font>
+      </Label>
+      <Button fx:id="btonCargarImagen" layoutX="347.0" layoutY="200.0" mnemonicParsing="false" text="Cargar Imagen" />
+      <Button fx:id="btonIniciar" layoutX="179.0" layoutY="200.0" mnemonicParsing="false" onAction="#Cambio" text="Iniciar" />
+      <Label layoutX="22.0" layoutY="14.0" text="Record:">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label> 
+      <ComboBox fx:id="comboTheme" layoutX="221.0" layoutY="269.0" prefWidth="150.0" promptText="Theme" />
+      <ComboBox fx:id="comboDificultad" layoutX="211.0" layoutY="306.0" prefHeight="25.0" prefWidth="170.0" promptText="Cantidad de elementos" />
+      <Label fx:id="labelRecord" layoutX="77.0" layoutY="16.0" prefHeight="17.0" prefWidth="122.0" text="--" />
+   </children>
+</Pane>
