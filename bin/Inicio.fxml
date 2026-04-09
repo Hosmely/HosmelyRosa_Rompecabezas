@@ -13,7 +13,7 @@
             <Font name="System Bold Italic" size="28.0" />
          </font>
       </Label>
-      <Button fx:id="btonCargarImagen" layoutX="347.0" layoutY="200.0" mnemonicParsing="false" text="Cargar Imagen" />
+      <Button fx:id="btonCargarImagen" layoutX="308.0" layoutY="200.0" mnemonicParsing="false" text="Carga tu propia imagen!" />
       <Button fx:id="btonIniciar" layoutX="179.0" layoutY="200.0" mnemonicParsing="false" onAction="#Cambio" text="Iniciar" />
       <Label layoutX="22.0" layoutY="14.0" text="Record:">
          <font>

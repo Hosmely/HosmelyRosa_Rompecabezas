@@ -18,6 +18,7 @@ public class App extends Application{
        stage.getIcons().add(icon);
        stage.setScene(scene);
        stage.setTitle("Rompecabezas");
+       stage.setResizable(false);
        stage.show();
     }
 }
