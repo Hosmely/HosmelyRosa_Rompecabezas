@@ -3,25 +3,68 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="InicioController">
    <children>
-      <Label layoutX="118.0" layoutY="80.0" prefHeight="67.0" prefWidth="364.0" text="Rompecabezas Deslizantes">
+      <Label fx:id="titleScreen" layoutX="185.0" layoutY="64.0" prefHeight="41.0" prefWidth="279.0" text="Rompecabezas " textAlignment="CENTER">
          <font>
-            <Font name="System Bold Italic" size="28.0" />
+            <Font name="Lucida Console" size="28.0" />
          </font>
       </Label>
-      <Button fx:id="btonCargarImagen" layoutX="308.0" layoutY="200.0" mnemonicParsing="false" text="Carga tu propia imagen!" />
-      <Button fx:id="btonIniciar" layoutX="179.0" layoutY="200.0" mnemonicParsing="false" onAction="#Cambio" text="Iniciar" />
+      <Button fx:id="btonCargarImagen" layoutX="296.0" layoutY="200.0" mnemonicParsing="false" text="Carga tu propia imagen!" textFill="#21008c">
+         <font>
+            <Font name="Lucida Console" size="14.0" />
+         </font></Button>
+      <Button fx:id="btonIniciar" layoutX="119.0" layoutY="200.0" mnemonicParsing="false" onAction="#Cambio" text="Iniciar">
+         <font>
+            <Font name="Lucida Console" size="14.0" />
+         </font></Button>
       <Label layoutX="22.0" layoutY="14.0" text="Record:">
          <font>
-            <Font size="14.0" />
+            <Font name="Lucida Console" size="14.0" />
          </font>
       </Label> 
       <ComboBox fx:id="comboTheme" layoutX="221.0" layoutY="269.0" prefWidth="150.0" promptText="Theme" />
-      <ComboBox fx:id="comboDificultad" layoutX="211.0" layoutY="306.0" prefHeight="25.0" prefWidth="170.0" promptText="Cantidad de elementos" />
-      <Label fx:id="labelRecord" layoutX="77.0" layoutY="16.0" prefHeight="17.0" prefWidth="122.0" text="--" />
+      <ComboBox fx:id="comboDificultad" layoutX="185.0" layoutY="306.0" prefHeight="25.0" prefWidth="213.0" promptText="Cantidad de elementos: 3x3" />
+      <Label fx:id="labelRecord" layoutX="89.0" layoutY="13.0" prefHeight="17.0" prefWidth="122.0" text="--" />
+      <Label fx:id="titleScreen1" layoutX="198.0" layoutY="105.0" prefHeight="41.0" prefWidth="221.0" text="Deslizantes" textAlignment="CENTER">
+         <font>
+            <Font name="Lucida Console" size="28.0" />
+         </font>
+      </Label>
+      <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="6.0" layoutY="64.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Downloads/pixil-frame-0%20(2).png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="426.0" layoutY="51.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Downloads/pixil-frame-0%20(3).png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="217.0" layoutY="-46.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Downloads/pixil-frame-0%20(4).png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="150.0" fitWidth="122.0" layoutX="511.0" layoutY="-38.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Downloads/pixil-frame-0%20(4).png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="130.0" fitWidth="105.0" layoutX="-46.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Downloads/pixil-frame-0%20(4).png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="122.0" fitWidth="132.0" layoutX="342.0" layoutY="200.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Downloads/pixil-frame-0%20(5).png" />
+         </image>
+      </ImageView>
    </children>
 </Pane>

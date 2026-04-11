@@ -4,13 +4,17 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.text.Font;
 
 public class InicioController {
+
+     @FXML
+    private Label titleScreen;
+     @FXML
+    private Label titleScreen1;
 
     @FXML
     private Button btonCargarImagen;
@@ -46,6 +50,9 @@ public class InicioController {
     ///
     @FXML
     public void initialize() {
+         Font fuente = Font.loadFont(getClass().getResourceAsStream("/fonts/PressStart2P-Regular.ttf"), 20);
+        titleScreen.setFont(fuente);
+        titleScreen1.setFont(fuente);
         comboDificultad.setItems(dificultades);
         comboTheme.setItems(Tematicas);
     }
@@ -56,8 +63,18 @@ public class InicioController {
 
         seleccion = comboDificultad.getValue();
 
+        if(seleccion == null)            
+            seleccion = "3x3";
+    
         Scenes.cambiarEscena(event, "tablero.fxml", "Tablero");
 
     }
 
+
+    //  @FXML
+    // public void Estilo(){
+    //     Font fuente = Font.loadFont(getClass().getResourceAsStream("PressStart2P-Regular"), 28);
+    //     titleScreen.setFont(fuente);
+    // }
 }
+

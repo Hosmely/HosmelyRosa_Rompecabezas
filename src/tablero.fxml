@@ -2,6 +2,8 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
@@ -9,8 +11,9 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="477.0" prefWidth="675.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tableroController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="510.0" prefWidth="677.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tableroController">
    <children>
       <MenuBar fx:id="menuTablero" layoutY="1.0" prefHeight="26.0" prefWidth="673.0">
         <menus>
@@ -45,5 +48,20 @@
             <Insets />
          </opaqueInsets>
       </GridPane>
+      <Label layoutX="14.0" layoutY="474.0" text="Movimientos:">
+         <font>
+            <Font name="Lucida Console" size="12.0" />
+         </font>
+      </Label>
+      <Label fx:id="cantidadMovimientos" layoutX="112.0" layoutY="474.0" text="0">
+         <font>
+            <Font name="Lucida Console" size="12.0" />
+         </font>
+      </Label>
+      <Button fx:id="btonReiniciar" layoutX="561.0" layoutY="470.0" mnemonicParsing="false" onAction="#Reiniciar" text="Reiniciar" textFill="#0087bc">
+         <font>
+            <Font name="Lucida Console" size="12.0" />
+         </font>
+      </Button>
    </children>
 </Pane>
