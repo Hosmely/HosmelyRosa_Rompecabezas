@@ -1,53 +1,113 @@
-# Rompecabezas de Imagen
+## Rompecabezas de Imagen
 
-## 1. Descripción del proyecto
+### 1. Descripción del proyecto
+
 Juego de rompecabezas desarrollado en JavaFX donde el jugador debe ordenar
+
 una imagen dividida en piezas. Las piezas se distribuyen aleatoriamente en
+
 un tablero y el jugador debe moverlas hacia el espacio vacío hasta reconstruir
+
 la imagen original.
 
 **Reglas:**
+
 - Solo se pueden mover piezas adyacentes al espacio vacío
+
 - El juego termina cuando la imagen queda completamente ordenada
-- 
 
----
 
-## 2. Funcionalidades implementadas
+  
+
+### 2. Funcionalidades implementadas
+
 - [x] Selección de dificultad (3x3, 4x4, 6x6, 9x9)
+
 - [x] Distribución aleatoria de piezas
+
 - [x] Movimiento de piezas con click del mouse
+
 - [x] Contador de movimientos
+
 - [x] Botón de reinicio
-- [ ] Detección de puzzle completo 
-- [ ] Aviso al completar 
 
+- [x] Aviso al completar
 
-## 3. Requisitos previos
+- [x] Selección de fotos arrastradas desde archivos para puzzle personalizado
+
+- [x] Se guarda el record de menor cantidad de movimientos
+
+  
+
+### 3. Requisitos previos
+
 - Java JDK 17 o superior
+
 - JavaFX SDK 25
-- Visual Studio Code 
+
+- Visual Studio Code
+
+### 4. Cómo ejecutar el proyecto
+
+1. Clona el repositorio:
+   git clone https://github.com/Hosmely/HosmelyRosa_Rompecabezas.git
+
+2. Abre la carpeta del proyecto en Visual Studio Code
+
+3. Asegúrate de tener configurado el JavaFX SDK en tu entorno.
+   En el archivo `.vscode/settings.json` debe estar la ruta a JavaFX:
+```json
+   {
+     "java.project.referencedLibraries": [
+       "path/to/javafx-sdk-25/lib/*.jar"
+     ]
+   }
+```
+
+4. Abre el archivo `App.java`
+
+5. Presiona F5 o haz click en Run and Debug para ejecutar el proyecto
+  
+  
+
+### 5. Estructura del proyecto
+
+- Clase App.java : Inicializa la pantalla de inicio principal del juego.
 
 
+- Clase inicioController.java : ES el controlador de Inicio.fxml
 
-## 4. Cómo ejecutar el proyecto
+- Clase tableroController.java : Es el controlador de Tablero.fxml
+
+- Clase ImagenController.java : Es el controlador de CargarImagen.fxml
+
+- Clase ManejoImagen.java : continen los metodos principales para manejar, dividir y organizar la imagen en un puzzle.
+
+- Clase ControladorMensajes.java : es el controlador de victoria.fxml (mensaje que aparece al completar el puzzle)
 
 
+- Folder "fotos" : Contine las fotos utilizadas por predeterminado en el juego y los iconos utilizados en algunas ventanas.
 
+  
+  
 
-## 5. Estructura del proyecto
+### 6. Decisiones de diseño
 
+- Se separó la lógica de la imagen en una clase `ManejoImagen` independiente:
 
+	Dentro de manejo Imagen se utilizan `WritableImage` con `PixelReader` para recortar las piezas directamente desde la imagen original. Al ser dividida y asignada a una celda en orden, se utiliza el metodo setUserData() para guardar la posición correcta en la que deben estar as celdas. luego, se randomiza usando Math.Random y una matriz booleana que marque si la posición ya esta ocupada o no. Se crea una imagen separada para tomar la esquina de la foto original que sera usada como espacio vacío siempre corresponde a la pieza de la esquina inferior derecha de la imagen. Esta parte no es utilizada dentro de la division, ósea, es fija.
 
-## 6. Decisiones de diseño
-- Se separó la lógica de la imagen en una clase `ManejoImagen` independiente.
-- Se usó `WritableImage` con `PixelReader` para recortar las piezas directamente
-desde la imagen original.
-- El espacio vacío siempre corresponde a la pieza de la esquina inferior derecha
-de la imagen original, para poder mostrarla al completar el puzzle.
+- La clase ControladorMensajes.java fue creada con el único propósito de dar un mensaje mas personalizado al jugador completar el juego. (tiene unas imágenes extra)
+
+- ImagenController es lo que recibe la imagen al ser arrastrada y llevada a al cuadro ImageView. Tambien guarda la ruta  de dicha imagen para pasarse a TableroController e inicializar el tablero.
+
+- La clase Scenes fue creada para poder hacer mas funcional reutilizar el codigo ala momento de cambiar de escena.
+
 
 ---
 
-## 7. Autor
-**Nombre:** Hosmely Rosa  
-**Fecha de entrega:**
+### 7. Autor
+
+**Nombre:** Hosmely Rosa Marte
+
+**Fecha de entrega:** 13/4/2026

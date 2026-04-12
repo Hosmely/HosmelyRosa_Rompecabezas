@@ -15,7 +15,7 @@
             <Font name="Lucida Console" size="28.0" />
          </font>
       </Label>
-      <Button fx:id="btonCargarImagen" layoutX="296.0" layoutY="200.0" mnemonicParsing="false" text="Carga tu propia imagen!" textFill="#21008c">
+      <Button fx:id="btonCargarImagen" layoutX="296.0" layoutY="200.0" mnemonicParsing="false" onAction="#CargarImagen" text="Carga tu propia imagen!" textFill="#21008c">
          <font>
             <Font name="Lucida Console" size="14.0" />
          </font></Button>
@@ -61,9 +61,9 @@
             <Image url="@../../../Downloads/pixil-frame-0%20(4).png" />
          </image>
       </ImageView>
-      <ImageView fitHeight="122.0" fitWidth="132.0" layoutX="342.0" layoutY="200.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="80.0" fitWidth="114.0" layoutX="379.0" layoutY="225.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../Downloads/pixil-frame-0%20(5).png" />
+            <Image url="@fotos/Flecha.png" />
          </image>
       </ImageView>
    </children>

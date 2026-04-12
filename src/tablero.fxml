@@ -24,8 +24,8 @@
           </Menu>
           <Menu fx:id="opAyuda" mnemonicParsing="false" text="Ayuda">
             <items>
-              <MenuItem fx:id="opAcerca" mnemonicParsing="false" text="Acerca de" />
-                  <MenuItem fx:id="opComoJugar" mnemonicParsing="false" text="Cómo jugar" />
+                  <MenuItem fx:id="opComoJugar" mnemonicParsing="false" onAction="#reglas" text="Cómo jugar" />
+              <MenuItem fx:id="opAcerca" mnemonicParsing="false" onAction="#Acercade" text="Acerca de" />
             </items> 
           </Menu>
         </menus>

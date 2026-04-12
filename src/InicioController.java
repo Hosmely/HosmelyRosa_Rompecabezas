@@ -11,9 +11,9 @@ import javafx.scene.text.Font;
 
 public class InicioController {
 
-     @FXML
+    @FXML
     private Label titleScreen;
-     @FXML
+    @FXML
     private Label titleScreen1;
 
     @FXML
@@ -31,50 +31,66 @@ public class InicioController {
     @FXML
     private Label labelRecord;
 
-    ///
+    //
     public ComboBox<String> getComboDificultad() {
         return comboDificultad;
     }
 
-    private ObservableList<String> dificultades = FXCollections.observableArrayList("3x3", "4x4", "6x6", "9x9");
-    private ObservableList<String> Tematicas = FXCollections.observableArrayList("Club Penguin", "Pokémon", "Misc");
-
-
+    private ObservableList<String> dificultades = FXCollections.observableArrayList("2x2 (Prueba)", "3x3", "4x4", "6x6",
+            "9x9");
+    private ObservableList<String> tematicas = FXCollections.observableArrayList("Club Penguin", "Pokémon", "...");
 
     public ObservableList<String> getDificultades() {
         return dificultades;
     }
 
     static String seleccion;
+    static String seleccionTheme;
 
-    ///
+
+    //
     @FXML
     public void initialize() {
-         Font fuente = Font.loadFont(getClass().getResourceAsStream("/fonts/PressStart2P-Regular.ttf"), 20);
+        Font fuente = Font.loadFont(getClass().getResourceAsStream("/fonts/PressStart2P-Regular.ttf"), 20);
         titleScreen.setFont(fuente);
         titleScreen1.setFont(fuente);
         comboDificultad.setItems(dificultades);
-        comboTheme.setItems(Tematicas);
+        comboTheme.setItems(tematicas);
+        labelRecord.setText(String.valueOf(ManejoImagen.record));
+
     }
 
     @FXML
-    public void Cambio(ActionEvent event) throws IOException {
-       
-
+    public void Cambio(ActionEvent event) { 
+        
         seleccion = comboDificultad.getValue();
-
-        if(seleccion == null)            
+        seleccionTheme = comboTheme.getValue();
+        if (seleccion == null) {
             seleccion = "3x3";
-    
-        Scenes.cambiarEscena(event, "tablero.fxml", "Tablero");
+        }
+        if(seleccionTheme == null)
+            seleccionTheme = "Club Penguin";
+       
+        try {
+            Scenes.cambiarEscena(event, "tablero.fxml", "Tablero");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
     }
 
+    @FXML
+    public void CargarImagen(ActionEvent event) {
+         seleccion = comboDificultad.getValue();
+    seleccionTheme = comboTheme.getValue();
 
-    //  @FXML
-    // public void Estilo(){
-    //     Font fuente = Font.loadFont(getClass().getResourceAsStream("PressStart2P-Regular"), 28);
-    //     titleScreen.setFont(fuente);
-    // }
+    if(seleccion == null) seleccion = "3x3";
+    if(seleccionTheme == null) seleccionTheme = "Club Penguin";
+        try {
+            Scenes.cambiarEscena(event, "CargarImagen.fxml", "Cargar Imagen");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        ;
+    }
 }
-

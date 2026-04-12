@@ -14,7 +14,7 @@ public class App extends Application{
     public void start(Stage stage) throws Exception {
        Parent root= FXMLLoader.load(getClass().getResource("inicio.fxml"));
        Scene scene = new Scene(root);
-       Image icon = new Image("grid.png");
+       Image icon = new Image("/fotos/cloud.png");
        stage.getIcons().add(icon);
        stage.setScene(scene);
        stage.setTitle("Rompecabezas");
