@@ -36,15 +36,19 @@ public class InicioController {
         return comboDificultad;
     }
 
+
+    //El 2x2 esta hecho como una salida rapida para verificar que el mensaje de victoria funcione
     private ObservableList<String> dificultades = FXCollections.observableArrayList("2x2 (Prueba)", "3x3", "4x4", "6x6",
             "9x9");
+    //Solo contiene 3 fotos por predeterminado
     private ObservableList<String> tematicas = FXCollections.observableArrayList("Club Penguin", "Pokémon", "...");
 
+    
     public ObservableList<String> getDificultades() {
         return dificultades;
     }
 
-    static String seleccion;
+    static String seleccion; 
     static String seleccionTheme;
 
 
@@ -56,7 +60,7 @@ public class InicioController {
         titleScreen1.setFont(fuente);
         comboDificultad.setItems(dificultades);
         comboTheme.setItems(tematicas);
-        labelRecord.setText(String.valueOf(ManejoImagen.record));
+        labelRecord.setText(String.valueOf(ManejoImagen.record)); 
 
     }
 
@@ -65,7 +69,7 @@ public class InicioController {
         
         seleccion = comboDificultad.getValue();
         seleccionTheme = comboTheme.getValue();
-        if (seleccion == null) {
+        if (seleccion == null) {  //si el usuario no ha seleccionado nada:
             seleccion = "3x3";
         }
         if(seleccionTheme == null)
@@ -81,7 +85,7 @@ public class InicioController {
 
     @FXML
     public void CargarImagen(ActionEvent event) {
-         seleccion = comboDificultad.getValue();
+    seleccion = comboDificultad.getValue();
     seleccionTheme = comboTheme.getValue();
 
     if(seleccion == null) seleccion = "3x3";

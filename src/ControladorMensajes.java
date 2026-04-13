@@ -12,7 +12,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
-public class ControladorMensajes {
+public class ControladorMensajes { //clase para el memsaje de victoria
 
     @FXML
     private ImageView Layer11;
@@ -40,7 +40,7 @@ public class ControladorMensajes {
 
         Layer111.setImage(image);
 
-        Layer111.setOnMouseEntered(e -> Layer111.setImage(image2));
+        Layer111.setOnMouseEntered(e -> Layer111.setImage(image2)); //una pequeña "animacion"...
         Layer111.setOnMouseExited(e -> Layer111.setImage(image));
 
         Font fuente = Font.loadFont(getClass().getResourceAsStream("/fonts/PressStart2P-Regular.ttf"), 16);
@@ -59,6 +59,8 @@ public class ControladorMensajes {
             controller.stageTablero = stageTablero;
             Stage stage = new Stage();
             Scene scene = new Scene(root);
+            Image icon = new Image("/fotos/cookie1.png");
+             stage.getIcons().add(icon);
             stage.setScene(scene);
             stage.setTitle("Eureka!!!");
             stage.setResizable(false);

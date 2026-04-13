@@ -17,7 +17,7 @@ import javafx.scene.text.Font;
 public class ImagenController {
 
 @FXML
-private Label txt;
+private Label txt; //label del record
 @FXML
 private ImageView cargaImagen;
 
@@ -28,6 +28,10 @@ private static String rutaImagen;
 
 public static String getRutaImagen() {
     return rutaImagen;
+}
+
+public static void setRutaImagen(String rutaImagen) {
+    ImagenController.rutaImagen = rutaImagen;
 }
 
 public void initialize(){
@@ -49,10 +53,10 @@ public void iniciar( ActionEvent  event){
       
       Dragboard dragboard = event.getDragboard();
       if(dragboard.hasImage()|| dragboard.hasFiles()){
-         event.acceptTransferModes(TransferMode.COPY);
+         event.acceptTransferModes(TransferMode.COPY); 
       }
 
-      event.consume();
+      event.consume(); //si no es una imagen, se consume
    }
 
 
@@ -61,11 +65,11 @@ public void dropImagen(DragEvent event){
    Dragboard dragboard = event.getDragboard();
 try {
         if(dragboard.hasUrl()) {
-            rutaImagen = dragboard.getUrl();
+            rutaImagen = dragboard.getUrl(); //guarda la url de la imagen para referencias fuera de la clase
             Image imagen = new Image(rutaImagen);
             cargaImagen.setImage(imagen);
         } else if(dragboard.hasFiles()) {
-            rutaImagen = dragboard.getFiles().get(0).toURI().toString();
+            rutaImagen = dragboard.getFiles().get(0).toURI().toString(); 
             Image imagen = new Image(rutaImagen);
             cargaImagen.setImage(imagen);
         }
@@ -77,8 +81,9 @@ try {
 }
 
 @FXML
-public void cancelar(ActionEvent event){
-   try {
+public void cancelar(ActionEvent event){ //cambia la escena a Inicio si se cancela la accion
+    rutaImagen = null;
+    try {
             Scenes.cambiarEscena(event, "Inicio.fxml", "Inicio");
         } catch (IOException e) {
             e.printStackTrace();

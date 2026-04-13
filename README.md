@@ -49,12 +49,12 @@ la imagen original.
 
 ### 4. Cómo ejecutar el proyecto
 
-1. Clona el repositorio:
+1. Clonar el repositorio:
    git clone https://github.com/Hosmely/HosmelyRosa_Rompecabezas.git
 
-2. Abre la carpeta del proyecto en Visual Studio Code
+2. Abrir la carpeta del proyecto en Visual Studio Code
 
-3. Asegúrate de tener configurado el JavaFX SDK en tu entorno.
+3. Asegurarse de tener configurado el JavaFX SDK en el entorno.
    En el archivo `.vscode/settings.json` debe estar la ruta a JavaFX:
 ```json
    {
@@ -64,9 +64,9 @@ la imagen original.
    }
 ```
 
-4. Abre el archivo `App.java`
+4. Abrir el archivo `App.java`
 
-5. Presiona F5 o haz click en Run and Debug para ejecutar el proyecto
+5. Presionar F5 o haz click en Run and Debug para ejecutar el proyecto
   
   
 
@@ -81,7 +81,7 @@ la imagen original.
 
 - Clase ImagenController.java : Es el controlador de CargarImagen.fxml
 
-- Clase ManejoImagen.java : continen los metodos principales para manejar, dividir y organizar la imagen en un puzzle.
+- Clase ManejoImagen.java : contienen los metodos principales para manejar, dividir y organizar la imagen en un puzzle.
 
 - Clase ControladorMensajes.java : es el controlador de victoria.fxml (mensaje que aparece al completar el puzzle)
 
@@ -95,13 +95,13 @@ la imagen original.
 
 - Se separó la lógica de la imagen en una clase `ManejoImagen` independiente:
 
-	Dentro de manejo Imagen se utilizan `WritableImage` con `PixelReader` para recortar las piezas directamente desde la imagen original. Al ser dividida y asignada a una celda en orden, se utiliza el metodo setUserData() para guardar la posición correcta en la que deben estar as celdas. luego, se randomiza usando Math.Random y una matriz booleana que marque si la posición ya esta ocupada o no. Se crea una imagen separada para tomar la esquina de la foto original que sera usada como espacio vacío siempre corresponde a la pieza de la esquina inferior derecha de la imagen. Esta parte no es utilizada dentro de la division, ósea, es fija.
+	Dentro de manejo Imagen se utilizan `WritableImage` con `PixelReader` para recortar las piezas directamente desde la imagen original. Al ser dividida y asignada a una celda en orden, se utiliza el metodo setUserData() para guardar la posición correcta en la que deben estar as celdas. luego, se randomiza usando Math.Random y una matriz booleana que marque si la posición ya esta ocupada o no. Se crea una imagen separada para tomar la esquina de la foto original que sera usada como espacio vacío que siempre corresponde a la pieza de la esquina inferior derecha de la imagen. Esta parte no es utilizada dentro de la division, ósea, es fija.
 
 - La clase ControladorMensajes.java fue creada con el único propósito de dar un mensaje mas personalizado al jugador completar el juego. (tiene unas imágenes extra)
 
 - ImagenController es lo que recibe la imagen al ser arrastrada y llevada a al cuadro ImageView. Tambien guarda la ruta  de dicha imagen para pasarse a TableroController e inicializar el tablero.
 
-- La clase Scenes fue creada para poder hacer mas funcional reutilizar el codigo ala momento de cambiar de escena.
+- La clase Scenes fue creada para poder hacer mas funcional reutilizar el codigo al momento de cambiar de escena.
 
 
 ---
@@ -111,3 +111,12 @@ la imagen original.
 **Nombre:** Hosmely Rosa Marte
 
 **Fecha de entrega:** 13/4/2026
+
+### Notas
+- Al crear un repositorio local del codigo (que viene con un readme), y al luego intentar unificarlo con el repositorio creado en github, hubo conflicto entre ambos. Se borraron los dos, y el readme fue agregado despues :<
+
+- Detalles no corregidos:
+   - Al pulsar el boton reinciar, varias veces, el gridPane se agranda(Y aveces vuelve a su tamaño original). Tiene de seguro algo que ver con los constraints y la generacion de la imagen, pero sigue sin resolver.
+
+   - 
+

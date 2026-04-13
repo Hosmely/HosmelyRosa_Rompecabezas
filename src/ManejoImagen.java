@@ -25,18 +25,14 @@ public class ManejoImagen {
         return contador;
     }
 
-    public void setContador(int contador) {
-        this.contador = contador;
-    }
-
     public void dividirImagen(GridPane tablero, String rutaImagen, int fila, int columna, Label cantidadMovimientos) {
         tablero.getChildren().clear();
         contador = 0;
         cantidadMovimientos.setText("0");
 
-        imagen = new Image(rutaImagen);
+        imagen = new Image(rutaImagen);  //se toma la imagen alto/ ancho 
 
-        double ancho = imagen.getWidth() / columna;
+        double ancho = imagen.getWidth() / columna;  
         double alto = imagen.getHeight() / fila;
 
         double anchoTablero = tablero.getWidth() / columna;
@@ -63,9 +59,9 @@ public class ManejoImagen {
 
         Random r = new Random();
         int indice;
-        boolean indicesUsados[] = new boolean[fila * columna];
-        int piezaExcluida = (fila - 1) * columna + (columna - 1);
-        indicesUsados[piezaExcluida] = true;
+        boolean indicesUsados[] = new boolean[fila * columna];   //matriz booleana que marca indices usados
+        int piezaExcluida = (fila - 1) * columna + (columna - 1);  // la division de la imagen excluye la esquina derecha del puzzle para que esta quede vacia
+        indicesUsados[piezaExcluida] = true; 
 
         for (int i = 0; i < fila; i++) {
             for (int j = 0; j < columna; j++) {
@@ -76,27 +72,27 @@ public class ManejoImagen {
 
                 ImageView nuevaDivision = new ImageView(division);
 
-                nuevaDivision.setFitWidth(anchoTablero);
+                nuevaDivision.setFitWidth(anchoTablero);   //se asegura de que la imagen se ajuste al tamaño del gridPane/ celda
                 nuevaDivision.setFitHeight(altoTablero);
                 nuevaDivision.setPreserveRatio(false);
 
                 StackPane celda = new StackPane();
-                celda.setUserData(i + "," + j);
+                celda.setUserData(i + "," + j);  //para guardar la posicion correcta
                 celda.setStyle("-fx-border-color: black; -fx-border-width: 0.5;");
                 celda.getChildren().add(nuevaDivision);
 
-                celda.setOnMouseClicked(e -> {
+                celda.setOnMouseClicked(e -> { // interaccion del usuario con el tablero
                     int filaSeleccionada = GridPane.getRowIndex(celda);
                     int colSeleccionada = GridPane.getColumnIndex(celda);
 
-                    if (mecanicaMovimiento(tablero, fila, columna, celda, filaSeleccionada, colSeleccionada) == 1) {
+                    if (mecanicaMovimiento(tablero, fila, columna, celda, filaSeleccionada, colSeleccionada) == 1) { 
                         contador++;
                         cantidadMovimientos.setText(String.valueOf(contador));
 
                         if (estaOrganizado(tablero)) {
                             ControladorMensajes.mostrarVictoria((Stage) cantidadMovimientos.getScene().getWindow());// mensajeGanador();
                             if (contador > record) {
-                                record = contador;
+                                record = contador;  
                             }
                         }
 
@@ -105,20 +101,20 @@ public class ManejoImagen {
                 });
 
                 do {
-                    indice = r.nextInt(fila * columna);
+                    indice = r.nextInt(fila * columna); //genera un numero random en el rango de la cantidad de celdas del tablero
 
-                } while (indicesUsados[indice]);
+                } while (indicesUsados[indice]);  
                 indicesUsados[indice] = true;
 
-                int filaAleatoria = indice / columna;
+                int filaAleatoria = indice / columna;  
                 int colAleatoria = indice % columna;
 
                 tablero.add(celda, colAleatoria, filaAleatoria);
             }
         }
 
-        WritableImage piezaFinal = new WritableImage(lectorPixeles,
-                (int) ((columna - 1) * ancho),
+        WritableImage piezaFinal = new WritableImage(lectorPixeles,  //Image view por separado del conjunto de imagenes desorganizadas
+                (int) ((columna - 1) * ancho),                // La esquina vacia por donde empieza el puzzle
                 (int) ((fila - 1) * alto),
                 (int) ancho,
                 (int) alto);
@@ -131,14 +127,15 @@ public class ManejoImagen {
         StackPane celdaFinal = new StackPane();
         celdaFinal.setStyle("-fx-border-color: black; -fx-border-width: 0.5;");
         celdaFinal.getChildren().add(viewFinal);
-        celdaFinal.setVisible(false);
+        celdaFinal.setVisible(false);    
 
         // tablero.add(celdaFinal, columna - 1, fila - 1);
 
     }
 
     public int mecanicaMovimiento(GridPane tablero, int fila, int columna, StackPane celda, int filaSeleccionada,
-            int colSeleccionada) {
+            int colSeleccionada) {  
+                //las posiciones posibles alrededor de una celda seleccionada, arriba, abajo, izquierda, derecha.
         int[][] posicionesCercanas = { { filaSeleccionada - 1, colSeleccionada },
                 { filaSeleccionada + 1, colSeleccionada }, { filaSeleccionada, colSeleccionada - 1 },
                 { filaSeleccionada, colSeleccionada + 1 } };
@@ -147,15 +144,15 @@ public class ManejoImagen {
             int f = posicion[0]; // fila
             int c = posicion[1]; // columna
 
-            if (f < 0 || c < 0 || f >= fila || c >= columna)
+            if (f < 0 || c < 0 || f >= fila || c >= columna) //por si selecciona una celda que esta en los bordes del tablero
                 continue;
-            if (estaVacia(tablero, f, c)) {
-                GridPane.setRowIndex(celda, f);
+            if (estaVacia(tablero, f, c)) {    //si la posicion adyacente esta vacia, se cambian de posicion intercambiando indices
+                GridPane.setRowIndex(celda, f);  
                 GridPane.setColumnIndex(celda, c);
-                return 1;
+                return 1;       // devuelve uno para verificar el conteo de los movimientos
             }
         }
-        return 0;
+        return 0; // si es cero, el movimiento  no cuenta
     }
 
     private boolean estaVacia(GridPane tablero, int f, int c) {
@@ -169,7 +166,7 @@ public class ManejoImagen {
         return true;
     }
 
-    public void reiniciar(GridPane tablero) {
+    public void reiniciar(GridPane tablero) { //limpia los constraints del tablero, filas y columnas para que no se superpongan al reiniciar
         contador = 0;
         tablero.getChildren().clear();
         tablero.getColumnConstraints().clear();
@@ -186,8 +183,8 @@ public class ManejoImagen {
             if (filActual == null || colActual == null)
                 continue;
 
-            String posCorrecta = (String) nodo.getUserData();
-            if (posCorrecta == null)
+            String posCorrecta = (String) nodo.getUserData(); //utiliza la data asignada al dividir el tablero, antes de ser desorganizado
+            if (posCorrecta == null) // ignora la celda vacia
                 continue;
             String parte[] = posCorrecta.split(",");
             int filaCorrecta = Integer.parseInt(parte[0]);
@@ -198,7 +195,7 @@ public class ManejoImagen {
             }
 
         }
-        return true;
+        return true; //Si TODAS las imagenes estan en su lugar, el puzzle esta organizado
 
     }
 

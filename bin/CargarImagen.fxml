@@ -4,11 +4,22 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ImagenController">
    <children>
+      <GridPane gridLinesVisible="true" layoutX="111.0" layoutY="115.0" prefHeight="185.0" prefWidth="379.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+      </GridPane>
       <ImageView fx:id="cargaImagen" fitHeight="261.0" fitWidth="490.0" layoutX="55.0" layoutY="87.0" onDragDropped="#dropImagen" onDragOver="#arrastrarImagen" pickOnBounds="true" />
       <Button fx:id="btoiniciar" layoutX="385.0" layoutY="364.0" mnemonicParsing="false" onAction="#iniciar" text="Iniciar">
          <font>
@@ -23,7 +34,8 @@
       <ImageView fitHeight="80.0" fitWidth="90.0" layoutX="30.0" layoutY="7.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@fotos/FlechaDown.png" />
-         </image></ImageView>
+         </image>
+      </ImageView>
       <ImageView fitHeight="80.0" fitWidth="90.0" layoutX="481.0" layoutY="7.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@fotos/FlechaDown.png" />

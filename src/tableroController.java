@@ -56,18 +56,18 @@ public class tableroController {
     InicioController infoInicio;
     ManejoImagen manejoImagen = new ManejoImagen();
 
-    private Image icon = new Image("/fotos/cookie1.png");
+    private Image icon = new Image("/fotos/cookie1.png"); 
 
     private String ruta;
 
     @FXML
     public void initialize() {
 
-        dificultadSeleccionada = InicioController.seleccion;
+        dificultadSeleccionada = InicioController.seleccion;  // toma los valores obtenidos antes de cambiar la escena
         themeSeleccionado = InicioController.seleccionTheme;
-        ruta = ImagenController.getRutaImagen();
+        ruta = ImagenController.getRutaImagen(); //busca la imagen desde la escena CargarImagen
 
-        if (ruta == null) {
+        if (ruta == null) { // si es nulo, entonces se busca desde los valores preseleccionados/ predeterminados en Inicio
 
             if (themeSeleccionado.equalsIgnoreCase("Club Penguin")) {
                 ruta = getClass().getResource("/fotos/PenguinArt1.png").toExternalForm();
@@ -77,11 +77,10 @@ public class tableroController {
                 ruta = getClass().getResource("/fotos/toad.png").toExternalForm();
             }
         }
-        if (dificultadSeleccionada.equalsIgnoreCase("2x2 (Prueba)")) {
+        if (dificultadSeleccionada.equalsIgnoreCase("2x2 (Prueba)")) {  //compara los valores con el obtenido
 
-            Platform.runLater(() -> {
-                manejoImagen.dividirImagen(gridTablero, ruta, 2, 2, cantidadMovimientos);
-                actualizarMovimiento();
+            Platform.runLater(() -> { // usa platform.runLater para poder cargar las imagenes correctamente en el GridPane
+                manejoImagen.dividirImagen(gridTablero, ruta, 2, 2, cantidadMovimientos);  
             });
 
         }
@@ -89,7 +88,6 @@ public class tableroController {
 
             Platform.runLater(() -> {
                 manejoImagen.dividirImagen(gridTablero, ruta, 3, 3, cantidadMovimientos);
-                actualizarMovimiento();
             });
 
         }
@@ -120,15 +118,11 @@ public class tableroController {
         initialize();
     }
 
-    @FXML
-    public void actualizarMovimiento() {
-        String cant = String.valueOf(manejoImagen.getContador());
-        cantidadMovimientos.setText(cant);
-    }
 
+    //Verificaciones, alertas e informaciones al interactuar con el menu
     @FXML
-    public void cancelarPartida(ActionEvent event) {
-
+    public void cancelarPartida(ActionEvent event) { 
+        
         Alert confirmar = new Alert(Alert.AlertType.WARNING);
         Stage stage = (Stage) confirmar.getDialogPane().getScene().getWindow();
         stage.getIcons().add(icon);
@@ -141,11 +135,14 @@ public class tableroController {
 
         confirmar.getButtonTypes().setAll(si, no);
         Optional<ButtonType> res = confirmar.showAndWait();
-        if (res.isPresent() && res.get() == si)
+        if (res.isPresent() && res.get() == si){
+            ImagenController.setRutaImagen(null);
+
             try {
                 Scenes.cambiarEscena(event, "Inicio.fxml", "Inicio");
             } catch (IOException e) {
             }
+        }
 
     }
 
@@ -167,7 +164,7 @@ public class tableroController {
         Stage stage = (Stage) info.getDialogPane().getScene().getWindow();
         stage.getIcons().add(icon);
         info.setTitle("Acerca de");
-        info.setHeaderText("Rompecabezas deslizantes, by cookie!");
+        info.setHeaderText("Rompecabezas deslizantes, by Cookie!");
         info.setContentText("- Version 1.0\r\n" +
                 "-Abril 2026");
         info.showAndWait();
